@@ -59,7 +59,7 @@ button{cursor:pointer}
 @keyframes flicker{0%,18%,22%,25%,53%,57%,100%{filter:drop-shadow(0 0 2px var(--glow)) drop-shadow(0 0 8px var(--glow)) drop-shadow(0 0 18px rgba(255,190,175,.7))}20%,24%,55%{filter:none}}
 
 /* ---------- top bar ---------- */
-.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
+.top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);transition:box-shadow .3s}
 .top.scrolled{box-shadow:0 6px 20px rgba(61,40,38,.08)}
 .row1{display:flex;align-items:center;gap:10px;height:58px}
 .brandmini{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none;color:var(--rose-deep)}
@@ -114,7 +114,7 @@ button{cursor:pointer}
 .colhead{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 12px}
 .colhead h2{font-weight:300;font-size:24px;margin:0;letter-spacing:.06em;text-transform:uppercase}
 .colhead span{color:var(--muted);font-size:13px}
-.cols{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 16px 6px;margin:0 -16px}
+.cols{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 16px 18px;margin:0 -16px;scroll-padding:0 16px}
 .cols::-webkit-scrollbar{display:none}
 .col{flex:none;width:clamp(150px,40vw,210px);scroll-snap-align:start;border:0;padding:0;background:none;text-align:left;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:5/6;transition:transform .3s var(--ease)}
 .col .im{position:absolute;inset:0;transition:transform .8s var(--ease)}
@@ -125,7 +125,7 @@ button{cursor:pointer}
 @media (hover:hover){.col:hover .im{transform:scale(1.07)}}
 
 /* ---------- grid ---------- */
-main{padding:18px 0 64px}
+main{padding:18px 16px 40px}
 .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:18px 0 16px}
 .head h2{font-weight:300;font-size:30px;margin:0;line-height:1.1;letter-spacing:.04em;text-transform:uppercase}
 .head .count{color:var(--muted);font-size:14px;white-space:nowrap}
@@ -194,8 +194,19 @@ main{padding:18px 0 64px}
   .vinfo{flex:1;padding:56px 32px 28px;align-content:start}
 }
 
+
+/* ---------- shop photo as page background ---------- */
+.bgfx{position:fixed;inset:0;z-index:-1;background:#b97f78 url(img/bg-tall.jpg) center top/cover no-repeat}
+@media (min-width:760px){.bgfx{background-image:url(img/bg-wide.jpg);background-position:center}}
+.bgfx::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 20%,transparent),color-mix(in srgb,var(--bg) 45%,transparent))}
+body{background:transparent}
+html{background:var(--bg)}
+.panel{background:color-mix(in srgb,var(--bg) 80%,transparent);box-shadow:var(--shadow);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:28px;margin-top:18px;margin-bottom:18px;border:1px solid color-mix(in srgb,var(--line) 70%,transparent)}
+.hero{border-radius:0 0 28px 28px}
+.hero::after{display:none}
+
 /* ---------- footer ---------- */
-footer{background:#b97f78;color:#fff;text-align:center;padding:44px 16px 36px;margin-top:20px}
+footer{background:color-mix(in srgb,#b97f78 88%,transparent);backdrop-filter:blur(8px);color:#fff;text-align:center;padding:44px 16px 36px;margin-top:20px}
 footer .logo{width:170px}
 footer p{margin:14px 0 0;letter-spacing:.14em;font-size:13px;text-transform:uppercase;opacity:.92}
 footer .script{color:#fff;font-size:28px;margin-top:10px}
@@ -210,6 +221,7 @@ footer a{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:#f
 </style>
 </head>
 <body>
+<div class="bgfx" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <symbol id="lg" viewBox="0 0 330 80" fill="none" stroke="currentColor" stroke-width="4"><path d="M6 76 L36 6 L66 76"/><circle cx="110" cy="41" r="35"/><path d="M152 76 L182 6 L212 76"/><path d="M222 76 L252 6 L282 76"/><path d="M296 6 V76 L326 6 V76"/></symbol>
   <symbol id="ht" viewBox="0 0 24 24" stroke-linejoin="round"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.7 4 7.3 4c2 0 3.6 1.1 4.7 2.8C13.1 5.1 14.7 4 16.7 4c3.6 0 5.9 3.6 4.6 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></symbol>
@@ -254,7 +266,7 @@ footer a{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:#f
   <a class="cta" href="#catalog">Смотреть каталог <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
 </section>
 
-<div class="wrap">
+<div class="wrap panel">
   <div class="strip"><div><b>Размеры 42–60</b></div><div>г. Белгород, ул. Королёва</div></div>
   <p class="script">Стиль • Вдохновение • Ты</p>
   <div class="tiles" id="tiles"></div>
@@ -262,7 +274,7 @@ footer a{display:inline-flex;align-items:center;gap:8px;margin-top:18px;color:#f
   <div class="cols" id="cols"></div>
 </div>
 
-<main class="wrap" id="catalog">
+<main class="wrap panel" id="catalog">
   <div class="head"><h2 id="title">Все товары</h2></div>
   <div class="grid" id="grid"></div>
   <div class="empty" id="empty" hidden><svg viewBox="0 0 24 24"><use href="#ht"/></svg><span id="emptyT">Ничего не найдено</span></div>
