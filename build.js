@@ -1,3 +1,7 @@
-// Builds index.html from src/head.html + src/data.js + src/app.js
-const fs=require('fs'),p=f=>fs.readFileSync(__dirname+'/src/'+f,'utf8');
-fs.writeFileSync(__dirname+'/index.html',p('head.html')+p('data.js').trimEnd()+'\n'+p('app.js'));
+// Builds index.html from src/template.html + src/data.js
+// Usage: node build.js
+const fs = require('fs');
+const tpl = fs.readFileSync('src/template.html', 'utf8');
+const data = fs.readFileSync('src/data.js', 'utf8').trim();
+fs.writeFileSync('index.html', tpl.replace('/*__DATA__*/', data));
+console.log('index.html written');
